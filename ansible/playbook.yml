@@ -1,25 +1,34 @@
 ---
-- name: Verify Healthcare Platform Host & Docker Setup
-  hosts: app_nodes
-  gather_facts: false
+- name: Deploy Healthcare Platform on Azure VM
+  hosts: azure_app
+  become: true
 
   tasks:
-    - name: Check docker-compose.yml exists
-      stat:
-        path: "{{ playbook_dir }}/../docker-compose.yml"
-      register: compose_file
+    - name: Install Docker and Docker Compose plugin
+      apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+        state: present
+        update_cache: true
 
-    - name: Assert docker-compose.yml is present
-      assert:
-        that:
-          - compose_file.stat.exists
-        fail_msg: "docker-compose.yml not found in project root"
+    - name: Ensure Docker service is started and enabled
+      service:
+        name: docker
+        state: started
+        enabled: true
 
-    - name: Check running Docker containers
-      command: docker ps --format "{{ '{{.Names}}' }} -> {{ '{{.Status}}' }}"
-      register: docker_ps_out
-      changed_when: false
+    - name: Create deployment directory
+      file:
+        path: /opt/healthops
+        state: directory
+        mode: '0755'
 
-    - name: Display running containers
-      debug:
-        msg: "{{ docker_ps_out.stdout_lines }}"
+    - name: Copy docker-compose.azure.yml to Azure VM
+      copy:
+        src: "{{ playbook_dir }}/../docker-compose.azure.yml"
+        dest: /opt/healthops/docker-compose.yml
+        mode: '0644'
+
+    - name: Pull latest images and start containers
+      shell: docker compose -f /opt/healthops/docker-compose.yml up -d --pull always

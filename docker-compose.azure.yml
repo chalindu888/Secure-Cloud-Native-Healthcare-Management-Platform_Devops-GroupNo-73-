@@ -1,0 +1,53 @@
+services:
+  backend:
+    image: chalindu123/healthops-backend:latest
+    container_name: backend-container
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: healthops
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: healthops
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: healthops
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/healthops
+    depends_on:
+      db:
+        condition: service_started
+        required: true
+
+  db:
+    image: chalindu123/healthops-postgres:latest
+    container_name: postgres-container
+    restart: always
+    environment:
+      POSTGRES_DB: healthops
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  frontend:
+    image: chalindu123/healthops-frontend:latest
+    container_name: frontend-container
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_started
+        required: true
+
+volumes:
+  pgdata:

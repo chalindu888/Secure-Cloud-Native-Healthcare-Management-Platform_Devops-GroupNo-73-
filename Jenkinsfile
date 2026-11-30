@@ -40,5 +40,12 @@ pipeline {
                 }
             }
         }
+    stage('CD - Deploy to Azure VM') {
+            steps {
+                sh '''
+                    ansible-playbook -i ansible/inventory.ini ansible/playbook.yml
+                '''
+            }
+        }
     }
 }
