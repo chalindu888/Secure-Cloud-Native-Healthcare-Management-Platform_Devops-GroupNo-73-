@@ -13,3 +13,8 @@ build/
 # Logs
 *.log
 npm-debug.log*
+# Terraform state and working directory
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.*
+terraform/.terraform.lock.hcl
