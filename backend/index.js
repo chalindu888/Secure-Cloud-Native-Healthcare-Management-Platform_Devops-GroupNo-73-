@@ -17,16 +17,21 @@ const app = express();
 
 app.use(cors({
   origin: (origin, callback) => {
-    const isLocalFrontend = !origin
-      || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+     const allowedOrigins = [
+       'http://20.24.85.192:3000',
+       'http://20.24.85.192',
+     ];
+     const isLocalFrontend = !origin
+       || allowedOrigins.includes(origin)
+       || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 
-    if (isLocalFrontend) {
-      callback(null, true);
-      return;
-    }
+     if (isLocalFrontend) {
+       callback(null, true);
+       return;
+     }
 
-    callback(null, false);
-  },
+     callback(null, false);
+   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));

@@ -125,7 +125,7 @@ export const AuthProvider = ({ children }) => {
           ? error.response.data?.error
             || error.response.data?.message
             || 'Login failed. Please check your credentials.'
-          : 'Cannot connect to the backend server. Make sure it is running on http://localhost:5000.'
+          : 'Cannot connect to the backend server. Make sure it is running on http://20.24.85.192:5000.'
       };
     }
   };
