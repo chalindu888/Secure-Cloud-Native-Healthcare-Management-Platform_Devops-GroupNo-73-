@@ -108,7 +108,7 @@ const Home = () => {
                   color: '#334155',
                 }}
               >
-                Welcome to
+                Welcome 
               </span>
               <span
                 style={{
