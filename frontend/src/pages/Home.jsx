@@ -124,7 +124,7 @@ const Home = () => {
                   filter: 'drop-shadow(0 2px 14px rgba(29, 78, 216, 0.2))',
                 }}
               >
-                HealthOps Hospital
+                HealthOps Hospital Services
               </span>
               <span
                 aria-hidden="true"
