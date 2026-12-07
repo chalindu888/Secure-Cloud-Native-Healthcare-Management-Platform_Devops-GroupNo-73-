@@ -22,6 +22,8 @@ services:
       PGPASSWORD: postgres
       PGDATABASE: healthops
       DATABASE_URL: postgresql://postgres:postgres@db:5432/healthops
+      JWT_SECRET: "healthops_super_secret_key_2026_change_me"
+      JWT_EXPIRES_IN: "8h"
     depends_on:
       db:
         condition: service_started
