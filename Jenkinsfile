@@ -1,9 +1,33 @@
 pipeline {
     agent { label 'rootless-docker' }
+
+    parameters {
+        booleanParam(
+            name: 'RUN_TERRAFORM',
+            defaultValue: true,
+            description: 'Run Terraform init, validate, and plan'
+        )
+    }
+
     stages {
         stage('Checkout Code') {
             steps {
                 git branch: 'main', url: 'https://github.com/chalindu888/Secure-Cloud-Native-Healthcare-Management-Platform_Devops-GroupNo-73-.git'
+            }
+        }
+        stage('Terraform Validate & Plan') {
+            when {
+                expression { params.RUN_TERRAFORM == true }
+            }
+            steps {
+                dir('terraform') {
+                    sh '''
+                        terraform --version
+                        terraform init -input=false
+                        terraform validate
+                        terraform plan -input=false
+                    '''
+                }
             }
         }
         stage('Docker Compose Down') {
@@ -40,7 +64,7 @@ pipeline {
                 }
             }
         }
-    stage('CD - Deploy to Azure VM') {
+        stage('CD - Deploy to Azure VM') {
             steps {
                 sh '''
                     ansible-playbook -i ansible/inventory.ini ansible/playbook.yml
